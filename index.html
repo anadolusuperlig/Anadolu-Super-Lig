@@ -29,14 +29,6 @@
             border-bottom: 2px solid var(--accent-gold);
         }
 
-        .site-logo {
-            max-height: 50px;
-            width: auto;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            object-fit: cover;
-        }
-
         .hero-banner {
             background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
@@ -158,9 +150,8 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img id="navLogo" src="" alt="Logo" class="site-logo me-2 d-none">
-                <span class="fw-bold fs-4 text-uppercase tracking-wider">ANADOLU SÜPER LİG</span>
+            <a class="navbar-brand fw-bold fs-4 text-uppercase tracking-wider" href="#">
+                ANADOLU SÜPER LİG
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -172,7 +163,7 @@
                     </li>
                     <li class="nav-item me-2 my-1">
                         <button class="btn btn-outline-warning btn-sm" onclick="downloadBackup()">
-                            <i class="fa-solid fa-download me-1"></i> Güncel Dosyayı İndir
+                            <i class="fa-solid fa-download me-1"></i> Dosyayı İndir / Kaydet
                         </button>
                     </li>
                     <li class="nav-item my-1" id="loginBtnContainer">
@@ -193,7 +184,6 @@
     <!-- HERO HEADER -->
     <div class="hero-banner">
         <div class="container">
-            <img id="heroLogo" src="" alt="Logo" class="mb-3 rounded-circle border border-3 border-light shadow d-none" style="width: 100px; height: 100px; object-fit: cover;">
             <h1 class="display-5 fw-bold text-uppercase">ANADOLU SÜPER LİG</h1>
             <p class="lead text-warning">Pro Soccer Online Resmi Topluluk & Lig Portalı</p>
             <div id="announcementText" class="badge bg-danger fs-6 p-2 shadow-sm">Sezon Tüm Hızıyla Devam Ediyor!</div>
@@ -330,13 +320,9 @@
                 </div>
                 <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
                     
-                    <!-- LİG LOGOSU & DUYURU & ÖDÜLLER -->
+                    <!-- DUYURU & ÖDÜLLER -->
                     <h5 class="text-warning mb-2">Genel Ayarlar & Ödüller</h5>
                     <div class="row g-2 mb-4">
-                        <div class="col-md-4">
-                            <label class="small text-muted">Ana Lig Logosu:</label>
-                            <input type="file" class="form-control form-control-sm" accept="image/*" onchange="uploadMainLogo(event)">
-                        </div>
                         <div class="col-md-4">
                             <label class="small text-muted">Duyuru Metni:</label>
                             <input type="text" id="admAnnouncement" class="form-control form-control-sm" onchange="appData.announcement=this.value; saveData()">
@@ -363,7 +349,7 @@
                     <h5 class="text-warning mb-2">Takımlar ve Logoları Düzenle</h5>
                     <div class="input-group mb-2">
                         <input type="text" id="newTeamName" class="form-control form-control-sm" placeholder="Yeni Takım Adı">
-                        <button class="btn btn-success btn-sm" onclick="addTeam()">Takım Ekle</button>
+                        <button class="btn btn-success btn-sm" type="button" onclick="addTeam()">Takım Ekle</button>
                     </div>
                     <div class="table-responsive mb-4">
                         <table class="table table-dark table-sm align-middle">
@@ -379,7 +365,7 @@
                         <div class="col-md-3"><select id="pTeamSelect" class="form-select form-select-sm"></select></div>
                         <div class="col-md-2"><input type="text" id="pRole" class="form-control form-control-sm" placeholder="Mevki (FW, GK...)"></div>
                         <div class="col-md-2"><input type="number" id="pGoals" class="form-control form-control-sm" placeholder="Gol" value="0"></div>
-                        <div class="col-md-2"><button class="btn btn-success btn-sm w-100" onclick="addPlayer()">Oyuncu Ekle</button></div>
+                        <div class="col-md-2"><button class="btn btn-success btn-sm w-100" type="button" onclick="addPlayer()">Oyuncu Ekle</button></div>
                     </div>
                     <div class="table-responsive mb-4" style="max-height: 200px; overflow-y: auto;">
                         <table class="table table-dark table-sm align-middle">
@@ -415,7 +401,6 @@
         ];
 
         const initialData = {
-            logo: '',
             loggedInAdmin: null,
             announcement: 'Sezon Tüm Hızıyla Devam Ediyor!',
             history: 'Anadolu Süper Lig, Pro Soccer Online arena liginde rekabeti ve topluluk ruhunu en üst seviyeye taşımak amacıyla kurulmuştur.',
@@ -468,15 +453,6 @@
             appData.loggedInAdmin = null;
             saveData();
             alert("Çıkış yapıldı.");
-        }
-
-        function uploadMainLogo(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(evt) { appData.logo = evt.target.result; saveData(); };
-                reader.readAsDataURL(file);
-            }
         }
 
         function uploadTeamLogo(e, teamId) {
@@ -552,16 +528,6 @@
                 document.getElementById('logoutBtnContainer').style.display = 'none';
                 document.getElementById('adminBadgeContainer').style.display = 'none';
                 document.getElementById('thIslem').style.display = 'none';
-            }
-
-            if (appData.logo) {
-                document.getElementById('navLogo').src = appData.logo;
-                document.getElementById('navLogo').classList.remove('d-none');
-                document.getElementById('heroLogo').src = appData.logo;
-                document.getElementById('heroLogo').classList.remove('d-none');
-            } else {
-                document.getElementById('navLogo').classList.add('d-none');
-                document.getElementById('heroLogo').classList.add('d-none');
             }
 
             document.getElementById('announcementText').innerText = appData.announcement;
@@ -657,14 +623,14 @@
                     <td><input type="number" class="form-control form-control-sm" value="${t.m}" style="width:50px" onchange="updateTeamVal(${t.id}, 'm', this.value)"></td>
                     <td><input type="number" class="form-control form-control-sm" value="${t.ag}" style="width:60px" onchange="updateTeamVal(${t.id}, 'ag', this.value)"></td>
                     <td><input type="number" class="form-control form-control-sm" value="${t.yg}" style="width:60px" onchange="updateTeamVal(${t.id}, 'yg', this.value)"></td>
-                    <td><button class="btn btn-sm btn-danger" onclick="deleteTeam(${t.id})"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><button class="btn btn-sm btn-danger" type="button" onclick="deleteTeam(${t.id})"><i class="fa-solid fa-trash"></i></button></td>
                 </tr>
             `).join('');
 
             // Players Admin Table
             document.getElementById('admPlayersBody').innerHTML = appData.players.map(p => {
                 const team = appData.teams.find(t => t.id === p.teamId);
-                return `<tr><td>${p.name}</td><td>${team ? team.name : '-'}</td><td>${p.role}</td><td>${p.goals}</td><td><button class="btn btn-sm btn-danger" onclick="deletePlayer(${p.id})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+                return `<tr><td>${p.name}</td><td>${team ? team.name : '-'}</td><td>${p.role}</td><td>${p.goals}</td><td><button class="btn btn-sm btn-danger" type="button" onclick="deletePlayer(${p.id})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
             }).join('');
 
             // Totw Inputs (Haftanın 6'sı)
@@ -694,11 +660,14 @@
         }
 
         function addTeam() {
-            const name = document.getElementById('newTeamName').value.trim();
+            const nameInput = document.getElementById('newTeamName');
+            const name = nameInput.value.trim();
             if (name) {
                 appData.teams.push({ id: Date.now(), name, logo: '', g: 0, b: 0, m: 0, ag: 0, yg: 0 });
-                document.getElementById('newTeamName').value = '';
+                nameInput.value = '';
                 saveData();
+            } else {
+                alert("Lütfen geçerli bir takım adı girin!");
             }
         }
 
@@ -718,14 +687,17 @@
         }
 
         function addPlayer() {
-            const name = document.getElementById('pName').value.trim();
+            const nameInput = document.getElementById('pName');
+            const name = nameInput.value.trim();
             const teamId = parseInt(document.getElementById('pTeamSelect').value);
             const role = document.getElementById('pRole').value.trim() || 'FW';
             const goals = parseInt(document.getElementById('pGoals').value) || 0;
             if (name) {
                 appData.players.push({ id: Date.now(), name, teamId, role, goals, assists: 0, rating: '7.5' });
-                document.getElementById('pName').value = '';
+                nameInput.value = '';
                 saveData();
+            } else {
+                alert("Lütfen oyuncu adı girin!");
             }
         }
 
